@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa de Oportunidades e Capacidades — Descoberta Pública × Base dos Dados</title>
+<meta name="description" content="Uma infraestrutura de dados, uma operação que transforma dado público em investigação, produto e receita.">
+<style>
+  :root{
+    --ink:#17201b; --paper:#f6f4ec; --card:#ffffff;
+    --green:#0d3524; --green2:#155c3d; --teal:#0e8a63;
+    --gold:#d9a441; --gold2:#b9832a;
+    --line:#e5e1d2; --muted:#5d685f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.6;
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+  .serif{font-family:Georgia,"Times New Roman",serif;}
+
+  /* HERO */
+  header{
+    background:linear-gradient(135deg,#0a2a1c 0%,#0d3524 45%,#155c3d 100%);
+    color:#f4f1e6; padding:64px 0 0; position:relative; overflow:hidden;
+  }
+  header::after{
+    content:""; position:absolute; right:-140px; top:-140px; width:420px; height:420px;
+    border-radius:50%; background:radial-gradient(circle,rgba(217,164,65,.22) 0%,rgba(217,164,65,0) 68%);
+  }
+  .kicker{
+    display:inline-block; text-transform:uppercase; letter-spacing:.16em; font-size:.72rem;
+    color:var(--gold); font-weight:700; margin-bottom:18px;
+    border:1px solid rgba(217,164,65,.45); padding:5px 14px; border-radius:99px;
+  }
+  header h1{
+    font-family:Georgia,"Times New Roman",serif; font-weight:700;
+    font-size:clamp(2rem,4.6vw,3.1rem); line-height:1.08; margin-bottom:18px; max-width:20ch;
+  }
+  header h1 .x{color:var(--gold);}
+  header p.lede{font-size:1.08rem; max-width:46em; color:#d5e4da; margin-bottom:40px;}
+  .meta{font-size:.8rem; color:#8fae9c; padding-bottom:26px;}
+
+  /* STAT BAND */
+  .stats{
+    background:var(--gold); color:#231a05;
+    display:grid; grid-template-columns:repeat(4,1fr);
+  }
+  @media (max-width:820px){.stats{grid-template-columns:repeat(2,1fr);}}
+  .stat{padding:26px 26px 24px; border-right:1px solid rgba(35,26,5,.18);}
+  .stat:last-child{border-right:none;}
+  @media (max-width:820px){.stat{border-bottom:1px solid rgba(35,26,5,.18);}}
+  .stat .v{
+    font-family:Georgia,serif; font-weight:700; font-size:clamp(1.5rem,2.6vw,2.15rem);
+    line-height:1.05; letter-spacing:-.01em;
+  }
+  .stat .l{font-size:.78rem; font-weight:600; text-transform:uppercase; letter-spacing:.07em; margin-top:7px; opacity:.82;}
+
+  main{padding:52px 0 30px;}
+  section{margin-bottom:60px;}
+  h2{
+    font-family:Georgia,serif; color:var(--green); font-size:clamp(1.4rem,2.4vw,1.7rem);
+    margin-bottom:10px;
+  }
+  h2 .n{
+    display:inline-block; background:var(--green); color:var(--gold);
+    font-size:.85em; padding:2px 12px; border-radius:8px; margin-right:12px; vertical-align:middle;
+  }
+  .rule{height:3px; width:72px; background:var(--gold); border-radius:2px; margin-bottom:14px;}
+  .sub{color:var(--muted); font-size:.98rem; margin-bottom:28px; max-width:54em;}
+
+  /* TAGS */
+  .tag{
+    display:inline-block; font-size:.68rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:.09em; padding:3px 11px; border-radius:99px;
+  }
+  .tag.entregue{background:#0d3524; color:#f4f1e6;}
+  .tag.proto{background:#d9ece3; color:#0b5c46;}
+  .tag.explor{background:#fbeed3; color:#92580a;}
+  .tag.ideia{background:#eceadf; color:#5d685f;}
+  .tag.dim{background:transparent; border:1px solid #c9d4cc; color:#47614f;}
+
+  /* CASE */
+  .case{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:30px 32px; margin-bottom:22px; box-shadow:0 2px 14px rgba(23,32,27,.05);
+  }
+  .case h3{font-family:Georgia,serif; color:var(--green); font-size:1.35rem; margin:10px 0 12px;}
+  .case p{font-size:.95rem; margin-bottom:14px; max-width:60em;}
+  .links{font-size:.88rem; line-height:2;}
+  .links a, footer a{color:var(--teal); text-decoration:none; font-weight:600; border-bottom:1px solid rgba(14,138,99,.35);}
+  .links a:hover{border-bottom-color:var(--teal);}
+
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:720px){.cards{grid-template-columns:1fr;}}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-top:4px solid var(--green2);
+    border-radius:12px; padding:22px 24px; box-shadow:0 2px 10px rgba(23,32,27,.04);
+  }
+  .card h3{font-size:1.05rem; color:var(--green); margin:8px 0 8px;}
+  .card p{font-size:.92rem;}
+  .card p+p{margin-top:8px;}
+
+  /* OPPORTUNITY CARDS */
+  .opps{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:860px){.opps{grid-template-columns:1fr;}}
+  .opp{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:22px 24px 18px; box-shadow:0 2px 12px rgba(23,32,27,.05);
+    display:flex; flex-direction:column;
+  }
+  .opp .top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;}
+  .opp h3{font-family:Georgia,serif; font-size:1.12rem; color:var(--green); line-height:1.25;}
+  .opp .rows{display:grid; gap:9px; font-size:.88rem; margin-bottom:12px;}
+  .opp .row{display:grid; grid-template-columns:118px 1fr; gap:10px;}
+  .opp .row .k{
+    font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em;
+    color:var(--gold2); padding-top:2px;
+  }
+  .opp .foot{
+    margin-top:auto; padding-top:12px; border-top:1px dashed var(--line);
+    display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:.8rem;
+  }
+  .opp .foot .model{color:var(--muted);}
+  .st{white-space:nowrap; font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em;}
+  .st.entregue{color:#0d3524;} .st.proto{color:#0b5c46;} .st.explor{color:#92580a;} .st.ideia{color:#7a7f72;}
+  .st small{display:block; font-weight:600; text-transform:none; letter-spacing:0; color:var(--muted); font-size:.72rem;}
+
+  /* DELIVERABLES MENU */
+  .menu{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:860px){.menu{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.menu{grid-template-columns:1fr;}}
+  .mi{
+    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px;
+    border-left:4px solid var(--gold);
+  }
+  .mi h4{font-size:.98rem; color:var(--green); margin-bottom:4px;}
+  .mi p{font-size:.86rem; color:var(--muted);}
+
+  .twocol{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:720px){.twocol{grid-template-columns:1fr;}}
+  .box{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px;}
+  .box.green{background:var(--green); color:#e9f0ea; border-color:var(--green);}
+  .box.green h3{color:var(--gold);}
+  .box.green li::marker{color:var(--gold);}
+  .box h3{font-size:1rem; margin-bottom:12px; color:var(--green);}
+  .box ul{padding-left:18px; font-size:.9rem;}
+  .box li{margin-bottom:8px;}
+
+  footer{border-top:1px solid var(--line); margin-top:24px; padding:32px 0 54px; font-size:.83rem; color:var(--muted);}
+  footer p{margin-bottom:8px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">Descoberta Pública · 1º de dezembro de 2026</span>
+    <h1>Mapa de Oportunidades e Capacidades<br><span class="x">Descoberta Pública × Base dos Dados</span></h1>
+    <p class="lede">Uma infraestrutura de dados tratados. Uma operação que transforma dado público em investigação, produto e receita. Este mapa conecta descoberta a execução — e execução a dinheiro: o que podemos construir, para quem, com qual modelo e em que pé está cada frente.</p>
+    <div class="meta">Público · Licença CC BY 4.0 · Fontes e métodos nos artefatos linkados</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">R$ 112,13 bi</div><div class="l">crédito rural público localizado por imóvel, 2023</div></div>
+    <div class="stat"><div class="v">5.380</div><div class="l">municípios mapeados no caso entregue</div></div>
+    <div class="stat"><div class="v">12</div><div class="l">investigações completas sobre o catálogo da BD</div></div>
+    <div class="stat"><div class="v">308</div><div class="l">consultas SQL documentadas e reexecutáveis</div></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2><span class="n">01</span>O que já está entregue</h2>
+  <div class="rule"></div>
+  <p class="sub">Não é promessa: cada item abaixo tem artefato público, link e método aberto.</p>
+
+  <div class="case">
+    <span class="tag entregue">Entregue</span>
+    <h3>O Dinheiro e o Território — crédito rural SICOR × CAR</h3>
+    <p>Onde está, de fato, o crédito rural pago com recursos públicos no Brasil: o município do imóvel, e não só o do contrato. Um produto completo, construído inteiramente sobre o catálogo da BD — da pergunta à base derivada, da conferência contra a fonte oficial ao portal navegável e à publicação. Série 2019–2025 pelo mesmo método: R$ 52,7 bi → R$ 128,7 bi (+144%), com diferença de apenas 0,05–0,07% contra o agregado oficial do Banco Central.</p>
+    <div class="links">
+      <a href="https://viniburilux.github.io/dinheiro-e-territorio/">Portal interativo</a> ·
+      <a href="https://doi.org/10.5281/zenodo.24453249">Dataset com DOI</a> ·
+      <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7743239">Pré-publicação</a> ·
+      <a href="https://github.com/viniburilux/descoberta-publica/blob/main/investigacoes-bd/PAINEL.md">Painel das 12 investigações</a>
+      <span style="color:var(--muted); font-weight:400">· Manuscrito em avaliação na editora Elsevier</span>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span class="tag entregue">Entregue</span>
+      <h3>Acervo de investigação sobre a BD</h3>
+      <p>12 investigações completas sobre o catálogo, 15 sessões registradas, 308 consultas SQL e 133 planilhas de resultado — tudo versionado, com guia de reprodução e trilha de auditoria.</p>
+      <p class="links"><a href="https://github.com/viniburilux/descoberta-publica/tree/main/investigacoes-bd">Abrir o acervo</a></p>
+    </div>
+    <div class="card">
+      <span class="tag entregue">Entregue</span>
+      <h3>Base própria de contratações públicas</h3>
+      <p>Inexigibilidades PNCP v0.1: base classificada, com dicionário de campos e ferramentas de consulta — o ponto de partida do radar de compras públicas (bloco 02).</p>
+      <p class="links"><a href="https://github.com/viniburilux/descoberta-publica">Abrir o repositório</a></p>
+    </div>
+    <div class="card">
+      <span class="tag entregue">Entregue</span>
+      <h3>Engenharia pesada com dados de satélite</h3>
+      <p>Trabalho de trajetórias com embeddings de satélite aceito no TAAI 2026, com <a class="links" href="https://doi.org/10.5281/zenodo.24722496">pré-publicação</a> e <a class="links" href="https://github.com/viniburilux/ghostworks-atlas">atlas aberto</a> com dados e notebook. Diálogo técnico em curso com o grupo de embeddings do MapBiomas.</p>
+    </div>
+    <div class="card">
+      <span class="tag proto">Protótipo</span>
+      <h3>Agentes de investigação</h3>
+      <p>Fluxo automatizado que vai da pergunta ao relatório: escolha da base, consulta, conferência e entrega. Já operou nas 12 investigações do acervo; a próxima etapa é virar serviço contínuo.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span>Oportunidades — duas dimensões</h2>
+  <div class="rule"></div>
+  <p class="sub">Cada frente tem duas leituras separadas. <strong>Editorial</strong>: rende matéria, pauta, alcance. <strong>Comercial</strong>: resolve um problema pelo qual uma organização paga. Uma descoberta pode ser ótima matéria sem ser produto; outra pode não dar manchete e mesmo assim valer contrato. Este mapa trata as duas sem confundi-las.</p>
+
+  <div class="opps">
+
+    <div class="opp">
+      <div class="top">
+        <h3>Radar de compras públicas</h3>
+        <span class="st proto">● Protótipo<small>base PNCP v0.1 publicada</small></span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="k">Capacidade</div><div>Engenharia de dados, análise de redes, investigação</div></div>
+        <div class="row"><div class="k">Construímos</div><div>Radar, base derivada, relatório, investigação — PNCP × sanções CGU × quadro societário</div></div>
+        <div class="row"><div class="k">Interessados</div><div>Jornalistas, organizações, órgãos públicos</div></div>
+      </div>
+      <div class="foot"><span class="model">Projeto contratado · pesquisa financiada · serviço recorrente</span><span class="tag dim">Editorial + Comercial</span></div>
+    </div>
+
+    <div class="opp">
+      <div class="top">
+        <h3>Território e economia rural</h3>
+        <span class="st explor">● Em exploração</span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="k">Capacidade</div><div>Integração de bases, inteligência territorial</div></div>
+        <div class="row"><div class="k">Construímos</div><div>Relatório, base derivada, painel — crédito × produção × emprego, extensão do SICOR × CAR</div></div>
+        <div class="row"><div class="k">Interessados</div><div>Organizações, consultorias, veículos, órgãos públicos</div></div>
+      </div>
+      <div class="foot"><span class="model">Relatório pago · projeto contratado</span><span class="tag dim">Editorial + Comercial</span></div>
+    </div>
+
+    <div class="opp">
+      <div class="top">
+        <h3>Monitor de fornecedores e sanções</h3>
+        <span class="st ideia">● Ideia</span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="k">Capacidade</div><div>Engenharia de dados, automação, análise de redes</div></div>
+        <div class="row"><div class="k">Construímos</div><div>Serviço de alertas sobre base viva: quem foi sancionado e continua contratando</div></div>
+        <div class="row"><div class="k">Interessados</div><div>Organizações, consultorias, órgãos públicos, compliance</div></div>
+      </div>
+      <div class="foot"><span class="model">Serviço recorrente</span><span class="tag dim">Comercial</span></div>
+    </div>
+
+    <div class="opp">
+      <div class="top">
+        <h3>Grafo empresas–sócios–contratos</h3>
+        <span class="st ideia">● Ideia</span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="k">Capacidade</div><div>Análise de redes, engenharia de dados</div></div>
+        <div class="row"><div class="k">Construímos</div><div>Plataforma navegável das relações entre empresas, sócios e contratos públicos</div></div>
+        <div class="row"><div class="k">Interessados</div><div>Jornalistas, organizações, compliance</div></div>
+      </div>
+      <div class="foot"><span class="model">Projeto contratado · assinatura</span><span class="tag dim">Editorial + Comercial</span></div>
+    </div>
+
+    <div class="opp">
+      <div class="top">
+        <h3>Saúde municipal sob medida</h3>
+        <span class="st ideia">● Ideia</span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="k">Capacidade</div><div>Integração de bases, análise territorial</div></div>
+        <div class="row"><div class="k">Construímos</div><div>Painel e relatório de capacidade de saúde por população — CNES × IBGE</div></div>
+        <div class="row"><div class="k">Interessados</div><div>Veículos, organizações de saúde, gestores</div></div>
+      </div>
+      <div class="foot"><span class="model">Projeto contratado · serviço recorrente</span><span class="tag dim">Editorial + Comercial</span></div>
+    </div>
+
+    <div class="opp">
+      <div class="top">
+        <h3>Boletim de emprego municipal</h3>
+        <span class="st ideia">● Ideia</span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="k">Capacidade</div><div>Engenharia de dados, automação</div></div>
+        <div class="row"><div class="k">Construímos</div><div>Boletim recorrente por município ou setor, com a série CAGED tratada</div></div>
+        <div class="row"><div class="k">Interessados</div><div>Veículos regionais, organizações, gestores</div></div>
+      </div>
+      <div class="foot"><span class="model">Serviço recorrente</span><span class="tag dim">Editorial + Comercial</span></div>
+    </div>
+
+    <div class="opp">
+      <div class="top">
+        <h3>Educação em contexto</h3>
+        <span class="st ideia">● Ideia</span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="k">Capacidade</div><div>Integração de bases, análise territorial</div></div>
+        <div class="row"><div class="k">Construímos</div><div>Relatório e painel — Censo Escolar, Ideb e investimento cruzados com o território</div></div>
+        <div class="row"><div class="k">Interessados</div><div>Organizações, veículos, gestores</div></div>
+      </div>
+      <div class="foot"><span class="model">Projeto contratado</span><span class="tag dim">Editorial + Comercial</span></div>
+    </div>
+
+    <div class="opp">
+      <div class="top">
+        <h3>Qualidade do chatbot da BD</h3>
+        <span class="st explor">● Em exploração<small>protocolo rascunhado</small></span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="k">Capacidade</div><div>Investigação, engenharia de dados, documentação</div></div>
+        <div class="row"><div class="k">Construímos</div><div>Avaliação independente do chatbot com gabarito conhecido e protocolo reexecutável</div></div>
+        <div class="row"><div class="k">Interessados</div><div>A própria Base dos Dados, parceiros de tecnologia</div></div>
+      </div>
+      <div class="foot"><span class="model">Projeto contratado pela BD</span><span class="tag dim">Comercial</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">03</span>O que entregamos</h2>
+  <div class="rule"></div>
+  <p class="sub">O menu de saídas. Toda frente do bloco 02 termina em um destes formatos — sozinhos ou combinados.</p>
+  <div class="menu">
+    <div class="mi"><h4>Radar</h4><p>Monitoramento contínuo de um tema, com achados novos a cada ciclo.</p></div>
+    <div class="mi"><h4>Base derivada</h4><p>Dataset novo, documentado e versionado, pronto para uso de terceiros.</p></div>
+    <div class="mi"><h4>Relatório</h4><p>Análise fechada sobre uma pergunta, com números conferidos contra a fonte oficial.</p></div>
+    <div class="mi"><h4>Investigação</h4><p>Caso completo, da pergunta à evidência, com trilha auditável.</p></div>
+    <div class="mi"><h4>Painel interativo</h4><p>Portal navegável com mapas e filtros, como o do caso SICOR × CAR.</p></div>
+    <div class="mi"><h4>Serviço recorrente</h4><p>Boletins e alertas por assinatura: município, setor ou tema.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">04</span>Como a BD entra nesse mapa</h2>
+  <div class="rule"></div>
+  <div class="twocol">
+    <div class="box green">
+      <h3>O que a Base dos Dados ganha</h3>
+      <ul>
+        <li>Casos de uso reais do catálogo, com trilha de auditoria e consultas reexecutáveis</li>
+        <li>Pautas prontas por ciclo (3–5, com fonte e evidência) para a newsletter e a rede de veículos parceiros</li>
+        <li>Avaliação independente do chatbot, o produto central da BD</li>
+        <li>Mapa de lacunas do catálogo, vindo de uso intenso e real</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>O que este mapa pede</h3>
+      <ul>
+        <li>Um canal fixo para envio de pautas e projetos por ciclo</li>
+        <li>Crédito da investigação na distribuição feita pela BD e seus parceiros</li>
+        <li>Porta aberta para os projetos pagos da BD: como a equipe de serviços funciona e como entrar nela</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">05</span>Além da BD</h2>
+  <div class="rule"></div>
+  <p class="sub">A BD é a infraestrutura onde estes cruzamentos ficam mais rápidos — não o teto. As mesmas capacidades atendem outros parceiros e frentes.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Inteligência territorial e satélite</h3>
+      <p>Trabalho publicado no TAAI 2026, atlas aberto e conversa técnica com o MapBiomas — capacidade de juntar dado de satélite a dado administrativo.</p>
+    </div>
+    <div class="card">
+      <h3>Frente editorial própria</h3>
+      <p>O Quem Pagou Isso? distribui as investigações em linguagem de público; o <a class="links" href="https://github.com/viniburilux/descoberta-publica">Descoberta Pública</a> publica as bases e os métodos.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Descoberta Pública</strong> é uma iniciativa independente mantida por Vinicius Buri Lux (LuxVerso). Conteúdo sob CC BY 4.0.</p>
+    <p>Contato: <a href="mailto:viniburilux@gmail.com">viniburilux@gmail.com</a> · <a href="https://github.com/viniburilux/descoberta-publica">github.com/viniburilux/descoberta-publica</a></p>
+    <p>O catálogo da Base dos Dados muda com o tempo; cobertura e nomes de tabelas devem ser reconferidos antes de qualquer entrega. Compilado em 1º de dezembro de 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
