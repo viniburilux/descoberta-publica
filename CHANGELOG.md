@@ -1,5 +1,10 @@
 # Changelog
 
+## Não versionado (03/12/2026): ferramentas de integridade e exemplo
+- `ferramentas/verificar_integridade.py`: verifica por SHA-256 e tamanho os arquivos com checksum declarado em `manifest_v012.json`. Somente leitura. Resgatado da branch `repository-presentation-9760b` (PR #1, 11/11/2026) e conferido contra o repo atual: 28 arquivos de dados conferem.
+- `ferramentas/exemplo_descoberta_artistico.py`: exemplo reprodutível de concentração de inexigibilidades "artistico" por município. Resultado de 2025 reproduzido (Recife 8.022, São Paulo 2.897).
+- `manifest_v012.json`: a entrada agregada `(docs/, derivados/, LICENSE-*, README.md, CHANGELOG.md)` foi desdobrada em entradas individuais com `sha256: null` e observação. Nenhum hash de dado foi alterado.
+
 ## Acervo BD (22/11/2026)
 - Publicadas 15 conversas completas, 160 mensagens únicas, com 308 SQLs extraídos e 133 CSVs de linhas registradas.
 - Publicados código Python, 21 SQLs, configurações, catálogo, resultados CSV, mapas, app HTML, GeoJSON, TIFFs, documentos e versões originais.
