@@ -6,6 +6,12 @@ A informação pública do Brasil é enorme e quase inutilizável do jeito que e
 
 O objetivo não é só reunir dados. É reduzir a distância entre informação pública e alguém descobrir algo com ela.
 
+## Mapa do patrimônio do projeto
+
+Este repositório reúne mais do que a base PNCP: preserva a cadeia de coleta, saneamento, classificação, reconciliação, investigação territorial, reprodução e transformação em produto. O documento [Mapa de ativos, descobertas e capacidades](MAPA_ATIVOS_DESCOBERTAS_CAPACIDADES.md) organiza o acervo por camadas, separa resultados de hipóteses e pendências, descreve componentes reutilizáveis e prioriza próximos produtos.
+
+Em resumo, há duas linhas complementares: um acervo público de dados e derivados — incluindo a edição PNCP v0.1.2 — e um registro integral de trabalho sobre a Base dos Dados, com 15 threads, 160 mensagens, 308 SQLs extraídos, 133 tabelas registradas, código, mapas, evidências, reproduções e experiências A/B. O ativo central é a cadeia **fonte → transformação → cruzamento → cobertura → resultado → reprodução → aplicação**.
+
 ## Por que importa
 
 Uma contratação isolada conta pouco. Cruzar milhares delas pode revelar padrões, diferenças entre municípios e perguntas que ninguém fez ainda. É daí que podem sair uma história, uma pesquisa, uma ferramenta ou uma investigação.
@@ -21,6 +27,8 @@ O PNCP é a primeira fonte, não o limite do projeto.
 [Acervo BD](investigacoes-bd/) com [painel das 12 frentes](investigacoes-bd/PAINEL.md), código, SQL, resultados municipais, mapas, evidências territoriais e versões originais.
 
 Extensão de 23/11/2026: [SCR.data (BCB) e PAM (IBGE) com o SICOR](investigacoes-bd/scr-data-pam/README.md), com script, SQL e os limites do SCR (UF do tomador, sem município).
+
+O acervo também preserva o método: normalização de chaves antes da interpretação, cobertura e resíduos dos joins, resultados nulos, versões originais, correções e um ciclo A/B de recuperação de experiência da máquina. A reprodução local gerou os 21 SQLs idênticos aos originais e aprovou as regressões de métricas registradas. Consulte [métodos reutilizáveis](investigacoes-bd/metodos.md) e o [guia de reprodução](investigacoes-bd/REPRODUZIR.md).
 
 ### Mapa: crédito rural público territorializado
 
@@ -55,6 +63,16 @@ Antes de usar esta fonte:
 - **Construir em cima:** pesquisa, cruzamentos com outras bases, ferramentas, produtos de transparência e agentes de IA.
 
 Há espaço para uma trilha experimental de investigação: anomalias, padrões, cruzamentos, perguntas e aprofundamento. Não precisa começar procurando fraude. Um achado pode ser erro de preenchimento ou o começo de uma história. Essa trilha é uma possibilidade de trabalho, não uma investigação já concluída.
+
+## Capacidades demonstradas
+
+- **Engenharia e governança de dados:** coleta por API, Parquet particionado, DuckDB, manifests SHA-256, deduplicação, saneamento textual, minimização por padrões e preservação de originais.
+- **Reconciliação:** geração configurável de SQL para chaves nulas, duplicidade, transformações, cobertura, resíduos e estrutura; catálogo de relacionamentos e regressão das métricas.
+- **Inteligência territorial:** integração SICOR, CAR, PAM, MapBiomas, PRODES, DETER, IBAMA, SIGEF, INCRA e documentos oficiais, com mapas, GeoJSON, TIFFs e timelines.
+- **Investigação assistida por máquina:** extração de conversas e chamadas, recuperação lexical de experiências, comparação A/B, registro de erro, reparo e reteste.
+- **Produtos:** bases derivadas, dossiês, relatórios, mapas, aplicações navegáveis, radares e serviços recorrentes.
+
+Para a leitura completa dos ativos, achados, limitações e oportunidades, comece pelo [mapa abrangente](MAPA_ATIVOS_DESCOBERTAS_CAPACIDADES.md).
 
 ## Como usar
 
