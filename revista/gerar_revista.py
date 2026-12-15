@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera a edicao publica estatica da Descoberta Publica (GitHub Pages).
 Entrada: fichas editoriais aprovadas (status Publicada) em fichas/editorial/.
-Saida: /tmp/revista-publica/index.html (autossuficiente) + mapa-credito.png.
+Saida: index.html autossuficiente ao lado deste script (mapa embutido a partir de fontes/mapa-credito.b64).
 Deterministico: mesma entrada, mesmo bytes."""
 import re, os, json, html, glob, shutil, sys
 
