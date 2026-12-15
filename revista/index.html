@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descoberta Pública</title>
+<meta name="description" content="Todo dia o Brasil publica números que quase ninguém lê. A Descoberta Pública lê, cruza e devolve em história.">
+<style>
+:root{--ink:#251f21;--ink2:#585254;--hair:#eae9ea;--teal:#73a89a;--sand:#f4efec;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.serif{font-family:Georgia,'Times New Roman',serif}
+header.mast{border-bottom:1px solid var(--hair);padding:22px 0 16px}
+header.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.mast h1{font-size:26px;font-weight:400;letter-spacing:-.02em}
+.mast .tag{color:var(--ink2);font-size:13px}
+.mast .date{margin-left:auto;color:var(--ink2);font-size:12px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:34px 0 10px}
+.hero{display:block;text-decoration:none;color:inherit;border:1px solid var(--hair);border-radius:18px;padding:26px 24px;margin-bottom:8px}
+.hero h2{font-size:30px;line-height:1.12;letter-spacing:-.02em;font-weight:400}
+.hero .dek{margin-top:12px;color:var(--ink)}
+.hero .virada{margin-top:12px;font-weight:600}
+.hero .cta{display:inline-block;margin-top:16px;color:var(--teal);font-weight:600;font-size:14px}
+.keyrow{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px}
+.keyrow .k{font-weight:700;color:var(--teal);font-size:15px}
+.card{display:flex;gap:14px;padding:18px 0;border-top:1px solid var(--hair);text-decoration:none;color:inherit}
+.card .n{color:var(--teal);font-weight:700}
+.card .t{font-weight:600;font-size:17px;line-height:1.3}
+.card .d{color:var(--ink2);font-size:14px;margin-top:3px}
+.card .k{margin-left:auto;color:var(--teal);font-weight:600;font-size:13px;text-align:right;max-width:40%}
+.mapa{width:100%;border-radius:14px;border:1px solid var(--hair);display:block}
+.caption{font-size:12px;color:var(--ink2);margin:8px 0 4px}
+footer{border-top:1px solid var(--hair);margin-top:44px;padding:22px 0 40px;color:var(--ink2);font-size:13px}
+footer a{color:var(--teal);font-weight:600;text-decoration:none}
+article h2{font-size:32px;line-height:1.12;letter-spacing:-.02em;font-weight:400;margin:6px 0 4px}
+.chave{color:var(--teal);font-weight:700;font-size:15px;margin:8px 0 20px}
+.lede{font-size:18px;line-height:1.55;margin:14px 0}
+.body{margin:14px 0}
+blockquote{border-left:3px solid var(--teal);padding:10px 0 10px 16px;font-weight:600;font-size:18px;line-height:1.45;margin:26px 0}
+.chart{background:#faf8f7;border-radius:12px;padding:18px;margin:22px 0}
+.chart .clabel{font-size:12px;color:var(--ink2);margin-bottom:12px}
+.barrow{margin:10px 0}
+.barrow .bl{font-size:13px;color:var(--ink2)}
+.barrow .track{background:#ece7e5;border-radius:6px;height:22px;margin-top:3px}
+.barrow .fill{background:var(--teal);border-radius:6px;height:22px;min-width:3px}
+.barrow .bv{font-size:13px;font-weight:700;margin-top:2px}
+.nums{margin:18px 0;padding-left:20px}
+.nums li{margin:7px 0}
+.fontes a{display:block;color:var(--ink);font-weight:600;margin:10px 0;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px}
+.voltar{display:inline-block;margin:26px 0 10px;padding:9px 16px;border:1px solid var(--hair);border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+.voltar:hover{border-color:var(--teal)}
+@media (max-width:480px){.hero h2{font-size:25px}article h2{font-size:26px}.card .k{max-width:100%;margin-left:0;text-align:left}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><h1 class="serif">Descoberta Pública</h1><span class="tag">Todo dia o Brasil publica números que quase ninguém lê. A gente lê, cruza e devolve em história.</span><span class="date">Edição de 15 de dezembro de 2026</span></div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">Descoberta Pública é uma iniciativa aberta de leitura de informação pública brasileira. Cada matéria traz o link da fonte pública. Dados, método e acervo: <a href="https://github.com/viniburilux/descoberta-publica">github.com/viniburilux/descoberta-publica</a></div></footer>
+<script>
+const DATA = {"stories": [{"slug": "circo-lagoa-de-itaenga", "editoria": "Registro contra resultado", "manchete": "Bilhões na consulta. Milhares no PDF. O mesmo circo.", "descoberta": "O PNCP mostra R$ 35,8 bilhões estimados para levar estudantes da rede municipal de Lagoa de Itaenga (PE) ao circo. O termo assinado, anexo no mesmo registro, diz R$ 35,8 mil.", "porque": "O registro escreve o mesmo número três vezes. No valor estimado: R$ 35.815.000.000. No homologado: R$ 35.815.000. No termo assinado com o Circo do Palhaço Futuca: R$ 35.815, para 2.470 estudantes e três sessões. No item do aviso, o ingresso saiu a R$ 14.500; no documento, custa R$ 14,50.", "virada": "O mesmo número, 35.815, três vezes. Só mudam os zeros.", "numeros": ["Valor estimado no portal: R$ 35.815.000.000", "Valor homologado no portal: R$ 35.815.000", "Valor no termo assinado: R$ 35.815", "Ingresso no item do aviso: R$ 14.500. No termo: R$ 14,50", "Ato nº 47/2025, inexigibilidade, publicado em 03/07/2025"], "chave": "R$ 35,8 bi × R$ 35,8 mi × R$ 35,8 mil", "destaque": false, "visual": "", "chartLabel": "O mesmo circo, três números", "chart": [{"label": "Valor estimado no portal", "value": 35815000000.0, "valueLabel": "R$ 35,8 bi"}, {"label": "Valor homologado no portal", "value": 35815000.0, "valueLabel": "R$ 35,8 mi"}, {"label": "Valor no termo assinado", "value": 35815.0, "valueLabel": "R$ 35,8 mil"}], "chartBars": null, "linhas": null, "fontes": [{"label": "Registro no PNCP (Ato nº 47/2025, Lagoa de Itaenga, PE)", "href": "https://pncp.gov.br/editais/11097250000108/2025/40"}, {"label": "Quem Pagou Isso? no YouTube", "href": "https://www.youtube.com/shorts/Hyf_uWjtFsc"}]}, {"slug": "festas-bahia-extremos", "editoria": "Registro contra resultado", "manchete": "Um centavo de estimativa. R$ 308 mil no resultado.", "descoberta": "Um garimpo nas contratações de festas e eventos da Bahia achou registros em que o valor estimado e o homologado vivem em mundos diferentes, para os dois lados.", "porque": "Em Lafaiete Coutinho, o estimado saiu por um centavo e o homologado por R$ 308,4 mil. Em Alcobaça, o estimado foi R$ 120 milhões e o homologado R$ 120 mil. Em Palmas de Monte Alto, R$ 2,04 viraram R$ 599,9 mil. Em Mata de São João, a festa saiu a R$ 3.898 por habitante.", "virada": "O erro não tem lado preferido. Tem padrão.", "numeros": ["Lafaiete Coutinho (BA): estimado R$ 0,01, homologado R$ 308,4 mil", "Palmas de Monte Alto (BA): estimado R$ 2,04, homologado R$ 599,9 mil", "Alcobaça (BA): estimado R$ 120 milhões, homologado R$ 120 mil", "Mata de São João (BA): R$ 3.898 por habitante"], "chave": "4 municípios, 4 registros que não batem", "destaque": false, "visual": "", "chartLabel": "", "chart": null, "chartBars": null, "linhas": [{"name": "Lafaiete Coutinho (BA)", "detail": "Estimado: R$ 0,01", "value": "Homologado: R$ 308,4 mil"}, {"name": "Palmas de Monte Alto (BA)", "detail": "Estimado: R$ 2,04", "value": "Homologado: R$ 599,9 mil"}, {"name": "Alcobaça (BA)", "detail": "Estimado: R$ 120 milhões", "value": "Homologado: R$ 120 mil"}, {"name": "Mata de São João (BA)", "detail": "Festas e eventos", "value": "R$ 3.898 por habitante"}], "fontes": [{"label": "Investigação BD-001 no repositório, com SQL e respostas originais", "href": "https://github.com/viniburilux/descoberta-publica/blob/main/investigacoes-bd/investigacoes/BD-001-pncp-festas.md"}]}, {"slug": "mapa-112-bilhoes", "editoria": "Dinheiro e território", "manchete": "Para onde vai o crédito rural público do Brasil?", "descoberta": "Cruzando SICOR e CAR, cada operação de crédito rural público de 2023 passa a ser contada pelo município do imóvel onde o dinheiro é aplicado, não pelo município do contrato: R$ 112,13 bilhões em 5.380 municípios, num mapa aberto.", "porque": "O recorte tradicional conta o crédito pela cidade onde o contrato foi registrado. Territorializado, o mapa muda: São Desidério, no oeste da Bahia, aparece com R$ 622,6 milhões. E a pergunta que fica é a que move o projeto: a quais imóveis esses contratos estão vinculados?", "virada": "O dinheiro não vai para onde o contrato diz. Vai para onde a terra está.", "numeros": ["Crédito territorializado em 2023: R$ 112,13 bi (92,56% do recurso público de R$ 121,13 bi)", "Municípios com crédito associado a imóveis: 5.380", "Operações com ao menos um imóvel vinculado: 1.429.568", "Registros com CAR identificado: 99,999%"], "chave": "R$ 112,13 bi · 5.380 municípios", "destaque": false, "visual": "mapa", "chartLabel": "Top 5 municípios por crédito territorializado, 2023 (rateio igual)", "chart": null, "chartBars": [{"label": "São Desidério (BA)", "value": 622.6, "valueLabel": "R$ 622,6 mi"}, {"label": "Formosa do Rio Preto (BA)", "value": 608.5, "valueLabel": "R$ 608,5 mi"}, {"label": "Baixa Grande do Ribeiro (PI)", "value": 454.6, "valueLabel": "R$ 454,6 mi"}, {"label": "Jaborandi (BA)", "value": 432.6, "valueLabel": "R$ 432,6 mi"}, {"label": "Porto Velho (RO)", "value": 418.4, "valueLabel": "R$ 418,4 mi"}], "linhas": null, "fontes": [{"label": "Mapa interativo O Dinheiro e o Território", "href": "https://viniburilux.github.io/dinheiro-e-territorio/"}, {"label": "Dataset aberto no Zenodo", "href": "https://doi.org/10.5281/zenodo.24453249"}]}, {"slug": "salvador-90-bilhoes", "editoria": "Registro contra resultado", "manchete": "R$ 90 bilhões no registro. R$ 300 mil no resultado.", "descoberta": "Um ato da Secretaria de Cultura e Turismo de Salvador saiu no PNCP com valor estimado de R$ 90 bilhões para patrocinar ações artístico-culturais no Centro Histórico. O resultado homologado no mesmo registro: R$ 300 mil.", "porque": "No item do aviso, o preço unitário saiu a R$ 300 mil e a quantidade a 300 mil. Multiplicados, os dois viram R$ 90 bilhões no campo estimado. O resultado homologado marca R$ 300 mil. Os dois números estão na mesma página pública do registro, para qualquer um conferir.", "virada": "300 mil vezes. Essa é a distância entre o número que o portal estimou e o número que o próprio portal homologou.", "numeros": ["Valor estimado no aviso: R$ 90.000.000.000", "Valor homologado no resultado: R$ 300.000", "Item do edital: R$ 300 mil por unidade, 300 mil unidades", "Órgão: Município de Salvador, Secretaria de Cultura e Turismo. Ato nº 31/2025, inexigibilidade, publicado em 11/06/2025"], "chave": "Estimado R$ 90 bi × homologado R$ 300 mil", "destaque": true, "visual": "", "chartLabel": "O mesmo registro, dois números", "chart": [{"label": "Valor estimado no aviso", "value": 90000000000.0, "valueLabel": "R$ 90 bi"}, {"label": "Valor homologado no resultado", "value": 300000.0, "valueLabel": "R$ 300 mil"}], "chartBars": null, "linhas": null, "fontes": [{"label": "Registro no PNCP (Ato nº 31/2025, Município de Salvador)", "href": "https://pncp.gov.br/editais/13927801002869/2025/28"}, {"label": "Quem Pagou Isso? no Instagram, vídeo de 08/11/2026", "href": "https://www.instagram.com/quempagouisso/"}]}], "desks": ["Registro contra resultado", "Dinheiro e território"], "gerada": "15 de dezembro de 2026"};
+const $ = (s)=>document.querySelector(s);
+const esc = (s)=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML};
+function barChart(items){
+  const max = Math.max(...items.map(i=>i.value));
+  return '<div class="chart">' + items.map(i=>{
+    const w = Math.max(i.value/max*100, 0.4);
+    return `<div class="barrow"><div class="bl">${esc(i.label)}</div><div class="track"><div class="fill" style="width:${w}%"></div></div><div class="bv">${esc(i.valueLabel)}</div></div>`;
+  }).join('') + '</div>';
+}
+function storyPage(s){
+  let h = `<div class="eyebrow">${esc(s.editoria)}</div><article><h2 class="serif">${esc(s.manchete)}</h2><div class="chave">${esc(s.chave)}</div><p class="lede">${esc(s.descoberta)}</p><p class="body">${esc(s.porque)}</p><blockquote>${esc(s.virada)}</blockquote>`;
+  if(s.visual==='mapa') h += `<img class="mapa" src="mapa-credito.png" alt="Mapa do Brasil colorido por municipio segundo o credito rural publico territorializado em 2023"><p class="caption">Captura do mapa interativo O Dinheiro e o Territorio, 15 de dezembro de 2026.</p>`;
+  if(s.chart) h += `<div class="eyebrow">O contraste</div><div class="chart"><div class="clabel">${esc(s.chartLabel)}</div>${barChart(s.chart)}</div>`;
+  if(s.chartBars) h += `<div class="eyebrow">O ranking</div><div class="chart"><div class="clabel">${esc(s.chartLabel)}</div>${barChart(s.chartBars)}</div>`;
+  if(s.linhas) h += '<div class="eyebrow">Um por um</div>' + s.linhas.map(l=>`<div class="card"><div><div class="t">${esc(l.name)}</div><div class="d">${esc(l.detail)}</div></div><div class="k">${esc(l.value)}</div></div>`).join('');
+  h += `<div class="eyebrow">Conferencia</div><ul class="nums">${s.numeros.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`;
+  h += `<div class="eyebrow">Fontes</div><div class="fontes">${s.fontes.map(f=>`<a href="${esc(f.href)}" target="_blank" rel="noopener">${esc(f.label)}</a>`).join('')}</div>`;
+  h += `<a class="voltar" href="#/">Voltar para a capa</a></article>`;
+  return h;
+}
+function capa(){
+  const dest = DATA.stories.find(s=>s.destaque) || DATA.stories[0];
+  let h = `<div class="eyebrow">Manchete do dia</div><a class="hero" href="#/historia/${dest.slug}"><h2 class="serif">${esc(dest.manchete)}</h2><p class="dek">${esc(dest.descoberta)}</p><p class="virada">${esc(dest.virada)}</p><span class="cta">Ler a historia</span></a>`;
+  for(const desk of DATA.desks){
+    const items = DATA.stories.filter(s=>s.editoria===desk && s.slug!==dest.slug);
+    if(!items.length) continue;
+    h += `<div class="eyebrow">${esc(desk)}</div>`;
+    if(desk==='Dinheiro e território') h += `<img class="mapa" src="mapa-credito.png" alt="Mapa do Brasil colorido por municipio segundo o credito rural publico territorializado em 2023"><p class="caption">Captura do mapa interativo O Dinheiro e o Territorio.</p>`;
+    h += items.map((s,i)=>`<a class="card" href="#/historia/${s.slug}"><span class="n">${i+1}</span><span><span class="t">${esc(s.manchete)}</span><span class="d" style="display:block">${esc(s.descoberta)}</span></span><span class="k">${esc(s.chave)}</span></a>`).join('');
+  }
+  return h;
+}
+function route(){
+  const m = location.hash.match(/^#\/historia\/(.+)$/);
+  const s = m && DATA.stories.find(x=>x.slug===m[1]);
+  $('#app').innerHTML = s ? storyPage(s) : capa();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
