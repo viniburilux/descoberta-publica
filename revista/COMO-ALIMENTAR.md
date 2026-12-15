@@ -34,4 +34,4 @@ Mesma entrada, mesma saída (a geração é determinística). O commit do `index
 
 ## A fila de apuração não fica aqui
 
-As descobertas em investigação (fichas PAC) vivem no repositório privado `auditoria-reversa-esg-territorio`, em `motor-descoberta/descoberta-publica/fichas/`. Só atravessam para cá depois de aprovadas, já no formato de ficha editorial, sem campos privados.
+As descobertas em investigação vivem fora deste repositório, em área privada de trabalho. Só atravessam para cá depois de aprovadas, já no formato de ficha editorial, sem campos privados.
