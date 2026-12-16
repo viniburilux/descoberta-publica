@@ -2,9 +2,29 @@
 .proof-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.proof-pair button{padding:3px;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px}.proof-pair img{aspect-ratio:1.35;object-fit:cover;width:100%;border-radius:3px}.proof-pair span{font:700 10px/1.25 var(--mono);padding-bottom:1px}.depth{margin-bottom:0}#depth-groups{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}#depth-groups>details{border:1px solid var(--line);padding:9px;border-radius:5px}@media(max-width:620px){#depth-groups{grid-template-columns:1fr}}
 .go-map{margin:6px 0 4px;display:block;font-size:12px;min-height:40px;background:transparent}.mapframe canvas{touch-action:none}
 .monitor{border-bottom:1px solid var(--line);padding:12px 10px;color:var(--muted);font-size:13px}.monitor h3{color:var(--ink);margin:0 0 6px;font-size:17px}.monitor p{margin:7px 0}.monitor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.monitor-stat{padding:7px;background:#24332e;border:1px solid var(--line);border-radius:5px}.monitor-stat strong,.monitor-stat span{display:block}.monitor-stat strong{color:var(--ink)}.stat-1 strong{color:#ffcc75}.stat-2 strong{color:#f996a9}.epochs button small{overflow-wrap:anywhere}@media(max-width:460px){.epochs{grid-template-columns:1fr 1fr;grid-auto-flow:row}.monitor-stat{font-size:12px}}
-</style><script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script><script defer src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script></head><body>
+</style><script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script><script defer src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script><style>
+.territory-intro{position:relative;isolation:isolate;border-bottom:1px solid var(--line);padding:clamp(32px,5vw,65px) 0 clamp(21px,3vw,32px);margin:0;}
+.territory-intro::before{content:'';position:absolute;z-index:-1;inset:0 -1px;background:radial-gradient(ellipse at 80% 6%,#23332e 0%,transparent 64%);pointer-events:none;}
+.territory-intro h1{font:700 clamp(38px,6.4vw,94px)/.99 Georgia,serif;margin:clamp(9px,1.55vw,20px) 0 0;max-width:1150px;letter-spacing:-.052em;text-wrap:balance;}
+.territory-intro h1 span{display:block;color:var(--accent);}
+.territory-kicker{letter-spacing:.14em;display:flex;align-items:center;gap:9px;}
+.territory-kicker::before{content:'';width:21px;height:1px;background:currentColor;}
+.territory-deck{margin:clamp(14px,2.2vw,26px) 0 0;color:var(--muted);max-width:58ch;font-size:clamp(15px,1.75vw,20px);line-height:1.52;}
+.territory-enter{display:inline-flex;align-items:center;gap:16px;min-height:48px;border-radius:5px;margin:clamp(16px,2.05vw,26px) 0 0;padding:8px 14px;color:#172016;background:var(--accent);font-weight:750;text-decoration:none;}
+.territory-enter:hover{text-decoration:underline;}.territory-enter span{font-size:18px;line-height:1;}
+.territory-note{color:var(--muted);font-size:13px;margin:clamp(14px,2.2vw,25px) 0 0;}
+#investigacao{scroll-margin-top:12px;}#investigacao:focus{outline:none;}
+.headline h2#case-title{font:700 clamp(32px,4vw,58px)/1.04 Georgia,serif;margin:5px 0;letter-spacing:-.04em;}
+@media(max-width:480px){.territory-intro::before{inset:0 -12px;}.territory-intro h1{letter-spacing:-.045em;}.territory-intro h1 span{margin-top:4px;}}
+</style></head><body>
 <header class="mast"><div><span class="seal">ER</span><strong>ESG REVERSO</strong><span class="mast-sub">/ SALA DE INVESTIGAÇÃO</span></div><a href="../../revista/" class="status">Revista ↗</a></header>
-<main><section class="headline"><div><p class="k" id="overline"></p><h1 id="case-title">Carregando o território</h1><p id="question"></p></div><div class="objective"><span class="k">DECISÃO EM ABERTO</span><p id="decision-title"></p></div></section>
+<main><section class="territory-intro" aria-labelledby="territory-intro-title">
+<p class="k territory-kicker">UM TERRITÓRIO PARA INVESTIGAR</p>
+<h1 id="territory-intro-title">Entre no território. <span>Descubra o que ninguém conectou.</span></h1>
+<p class="territory-deck">Relevo em 3D, imagens de satélite, radar e registros públicos no mesmo espaço. Você não lê um relatório: você investiga, pista por pista, e decide onde olhar primeiro.</p>
+<a class="territory-enter" href="#investigacao">Começar a investigação <span aria-hidden="true">↓</span></a>
+<p class="territory-note">Uruçuí-Una, no Piauí, é o primeiro território. Não vai ser o último.</p>
+</section><section class="headline" id="investigacao" tabindex="-1" aria-labelledby="case-title"><div><p class="k" id="overline"></p><h2 id="case-title">Carregando o território</h2><p id="question"></p></div><div class="objective"><span class="k">DECISÃO EM ABERTO</span><p id="decision-title"></p></div></section>
 <div class="workbench"><section class="field" aria-label="Mapa de investigação"><nav class="steps" aria-label="Etapas da investigação" id="steps"></nav><div class="mapframe"><div id="map" aria-label="Relevo e evidências do caso"></div><span class="mapstatus" id="mapstatus" role="status">Carregando superfície…</span><div class="mapcontrols" id="mapcontrols" hidden><button id="oblique" type="button" aria-pressed="true">Perspectiva</button><button id="topdown" type="button" aria-pressed="false">Vista zenital</button><button id="surface" type="button" aria-pressed="false">Só relevo</button></div><output id="altitude" hidden></output></div>
 <div class="chronology"><div class="row"><span class="k">TEMPO DA EVIDÊNCIA</span><span class="data-label" id="epoch-meta"></span></div><div class="epochs" id="epochs" role="group" aria-label="Tempo da evidência"></div></div><section id="monitor" class="monitor" aria-label="Série de alertas DETER" hidden></section>
 <div class="filters" id="filters" aria-label="Camadas"></div></section>
