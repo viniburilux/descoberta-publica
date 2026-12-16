@@ -103,7 +103,7 @@ header.mast .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
 .brand{font-family:Georgia,serif;font-size:30px;line-height:.95;letter-spacing:-.01em;font-weight:700}
 .brand small{display:block;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.28em;font-weight:400;color:#b7adb2;margin-top:6px}
 .mast-right{margin-left:auto;text-align:right;font-family:ui-monospace,monospace;font-size:11px;color:#b7adb2;line-height:1.5}
-.tape{border-bottom:1px solid var(--hair);background:#fff;padding:9px 0;font-family:ui-monospace,monospace;font-size:12px;color:var(--ink2);white-space:nowrap;overflow-x:auto}
+.tape{border-bottom:1px solid var(--hair);background:#fff;padding:9px 0;font-family:ui-monospace,monospace;font-size:12px;line-height:1.7;color:var(--ink2)}
 .tape b{color:var(--acc);font-weight:700}
 .eyebrow{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:38px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
 .eyebrow:first-of-type{border-top:none;padding-top:0}
@@ -144,7 +144,8 @@ blockquote{border-left:3px solid var(--acc);padding:12px 0 12px 18px;font-family
 .fontes a{display:block;color:var(--ink);font-weight:600;margin:10px 0;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px}
 .voltar{display:inline-block;margin:26px 0 10px;padding:9px 16px;border:1px solid var(--ink);border-radius:2px;color:var(--ink);text-decoration:none;font-size:13px;font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
 .voltar:hover{background:var(--dark);color:#fff}
-@media (max-width:480px){.hero h2{font-size:27px}article h2{font-size:29px}.card .k{flex:1 1 100%;max-width:100%;margin-left:0;text-align:left;font-size:14px}.bignums .v{font-size:22px}}
+.cnote{font-family:ui-monospace,monospace;font-size:11px;color:var(--ink2);margin-top:10px}
+@media (max-width:480px){.hero h2{font-size:27px}.bignums .vs{flex:1 1 100%;text-align:center;margin:-8px 0}article h2{font-size:29px}.card .k{flex:1 1 100%;max-width:100%;margin-left:0;text-align:left;font-size:14px}.bignums .v{font-size:22px}}
 """
 
 JS = """
@@ -153,10 +154,11 @@ const $ = (s)=>document.querySelector(s);
 const esc = (s)=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML};
 function barChart(items){
   const max = Math.max(...items.map(i=>i.value));
+  const clamped = items.some(i=>i.value>0 && i.value/max < 0.02);
   return '<div class="chart">' + items.map(i=>{
     const w = Math.max(i.value/max*100, 0.4);
     return `<div class="barrow"><div class="bl">${esc(i.label)}</div><div class="track"><div class="fill" style="width:${w}%"></div></div><div class="bv">${esc(i.valueLabel)}</div></div>`;
-  }).join('') + '</div>';
+  }).join('') + (clamped ? '<div class="cnote">Barras proporcionais ao maior valor. Valores muito menores aparecem como traço mínimo, só para ficar visíveis; o número ao lado é o valor.</div>' : '') + '</div>';
 }
 function storyPage(s){
   let h = `<div class="eyebrow">${esc(s.editoria)}</div><article><h2 class="serif">${esc(s.manchete)}</h2><div class="chave">${esc(s.chave)}</div><p class="lede">${esc(s.descoberta)}</p><p class="body">${esc(s.porque)}</p><blockquote>${esc(s.virada)}</blockquote>`;
