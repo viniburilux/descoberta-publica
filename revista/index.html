@@ -95,6 +95,7 @@ function capa(){
   const nums = (dest.chart || []).slice(0, 2);
   const big = nums.length === 2 ? `<div class="bignums"><div><div class="v">${esc(nums[0].valueLabel)}</div><div class="l">${esc(nums[0].label)}</div></div><div class="vs">×</div><div><div class="v">${esc(nums[1].valueLabel)}</div><div class="l">${esc(nums[1].label)}</div></div></div>` : '';
   let h = `<div class="eyebrow">Manchete do dia</div><a class="hero" href="#/historia/${dest.slug}"><span class="kick">${esc(dest.editoria)}</span><h2>${esc(dest.manchete)}</h2>${big}<p class="dek">${esc(dest.descoberta)}</p><p class="virada">${esc(dest.virada)}</p><span class="cta">Ler a história</span></a>`;
+  h += `<div class="eyebrow">Cena interativa</div><a class="card" href="../cenas/urucui-una/"><span class="n">01</span><span><span class="t">Uruçuí-Una em duas datas</span><span class="d" style="display:block">Compare imagens de satélite do mesmo trecho e abra o alerta do INPE no mapa.</span></span><span class="k">PIAUÍ / 2024–2025</span></a>`;
   for(const desk of DATA.desks){
     const items = DATA.stories.filter(s=>s.editoria===desk && s.slug!==dest.slug);
     if(!items.length) continue;
@@ -114,4 +115,4 @@ window.addEventListener('hashchange', route);
 route();
 </script>
 </body>
-</html>
+  </html>
