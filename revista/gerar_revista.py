@@ -92,51 +92,59 @@ for s in stories:
 DATA = {"stories": stories, "desks": desks, "gerada": "15 de dezembro de 2026"}
 
 CSS = """
-:root{--ink:#251f21;--ink2:#585254;--hair:#eae9ea;--teal:#73a89a;--sand:#f4efec;}
+:root{--ink:#141114;--ink2:#57515a;--hair:#e5e1e4;--acc:#d63c1e;--paper:#faf8f6;--dark:#141114;}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#fff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
 .serif{font-family:Georgia,'Times New Roman',serif}
-header.mast{border-bottom:1px solid var(--hair);padding:22px 0 16px}
-header.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
-.mast h1{font-size:26px;font-weight:400;letter-spacing:-.02em}
-.mast .tag{color:var(--ink2);font-size:13px}
-.mast .date{margin-left:auto;color:var(--ink2);font-size:12px}
-.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:34px 0 10px}
-.hero{display:block;text-decoration:none;color:inherit;border:1px solid var(--hair);border-radius:18px;padding:26px 24px;margin-bottom:8px}
-.hero h2{font-size:30px;line-height:1.12;letter-spacing:-.02em;font-weight:400}
-.hero .dek{margin-top:12px;color:var(--ink)}
-.hero .virada{margin-top:12px;font-weight:600}
-.hero .cta{display:inline-block;margin-top:16px;color:var(--teal);font-weight:600;font-size:14px}
-.keyrow{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px}
-.keyrow .k{font-weight:700;color:var(--teal);font-size:15px}
-.card{display:flex;flex-wrap:wrap;gap:14px;padding:18px 0;border-top:1px solid var(--hair);text-decoration:none;color:inherit}
-.card .n{color:var(--teal);font-weight:700}
-.card .t{font-weight:600;font-size:17px;line-height:1.3}
-.card .d{color:var(--ink2);font-size:14px;margin-top:3px}
-.card .k{margin-left:auto;color:var(--teal);font-weight:600;font-size:13px;text-align:right;max-width:40%}
-.mapa{width:100%;border-radius:14px;border:1px solid var(--hair);display:block}
-.caption{font-size:12px;color:var(--ink2);margin:8px 0 4px}
-footer{border-top:1px solid var(--hair);margin-top:44px;padding:22px 0 40px;color:var(--ink2);font-size:13px}
-footer a{color:var(--teal);font-weight:600;text-decoration:none}
-article h2{font-size:32px;line-height:1.12;letter-spacing:-.02em;font-weight:400;margin:6px 0 4px}
-.chave{color:var(--teal);font-weight:700;font-size:15px;margin:8px 0 20px}
-.lede{font-size:18px;line-height:1.55;margin:14px 0}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+header.mast{background:var(--dark);color:#fff;padding:20px 0 16px}
+header.mast .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.brand{font-family:Georgia,serif;font-size:30px;line-height:.95;letter-spacing:-.01em;font-weight:700}
+.brand small{display:block;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.28em;font-weight:400;color:#b7adb2;margin-top:6px}
+.mast-right{margin-left:auto;text-align:right;font-family:ui-monospace,monospace;font-size:11px;color:#b7adb2;line-height:1.5}
+.tape{border-bottom:1px solid var(--hair);background:#fff;padding:9px 0;font-family:ui-monospace,monospace;font-size:12px;color:var(--ink2);white-space:nowrap;overflow-x:auto}
+.tape b{color:var(--acc);font-weight:700}
+.eyebrow{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:38px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+.eyebrow:first-of-type{border-top:none;padding-top:0}
+.hero{display:block;text-decoration:none;background:var(--dark);color:#fff;border-radius:4px;padding:30px 26px;margin-bottom:8px}
+.hero .kick{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;color:#ff8b6d;text-transform:uppercase}
+.hero h2{font-size:34px;line-height:1.08;letter-spacing:-.02em;font-weight:700;margin-top:10px}
+.bignums{display:flex;flex-wrap:wrap;gap:26px;margin-top:20px;padding-top:18px;border-top:1px solid #3a333a}
+.bignums .v{font-family:ui-monospace,monospace;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.bignums .l{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;color:#b7adb2;text-transform:uppercase;margin-top:2px}
+.bignums .vs{align-self:center;color:#ff8b6d;font-family:ui-monospace,monospace;font-size:13px}
+.hero .dek{margin-top:16px;color:#d8d2d6;font-size:15px}
+.hero .virada{margin-top:10px;font-weight:600;color:#fff}
+.hero .cta{display:inline-block;margin-top:18px;color:#ff8b6d;font-weight:700;font-size:13px;font-family:ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.card{display:flex;flex-wrap:wrap;gap:14px;padding:20px 0;border-top:1px solid var(--hair);text-decoration:none;color:inherit}
+.card .n{color:var(--acc);font-weight:700;font-family:ui-monospace,monospace}
+.card .t{font-family:Georgia,serif;font-weight:700;font-size:19px;line-height:1.25}
+.card .d{color:var(--ink2);font-size:14px;margin-top:4px}
+.card .k{margin-left:auto;color:var(--ink);font-weight:700;font-size:13px;text-align:right;max-width:40%;font-family:ui-monospace,monospace}
+.mapa{width:100%;border-radius:4px;border:1px solid var(--hair);display:block}
+.caption{font-family:ui-monospace,monospace;font-size:11px;color:var(--ink2);margin:8px 0 4px}
+footer{border-top:2px solid var(--ink);margin-top:48px;padding:24px 0 44px;color:var(--ink2);font-size:13px}
+footer a{color:var(--acc);font-weight:700;text-decoration:none}
+article h2{font-family:Georgia,serif;font-size:36px;line-height:1.1;letter-spacing:-.02em;font-weight:700;margin:6px 0 4px}
+.chave{color:var(--acc);font-weight:700;font-size:14px;margin:10px 0 22px;font-family:ui-monospace,monospace}
+.lede{font-size:19px;line-height:1.55;margin:16px 0;font-family:Georgia,serif}
 .body{margin:14px 0}
-blockquote{border-left:3px solid var(--teal);padding:10px 0 10px 16px;font-weight:600;font-size:18px;line-height:1.45;margin:26px 0}
-.chart{background:#faf8f7;border-radius:12px;padding:18px;margin:22px 0}
-.chart .clabel{font-size:12px;color:var(--ink2);margin-bottom:12px}
-.barrow{margin:10px 0}
+blockquote{border-left:3px solid var(--acc);padding:12px 0 12px 18px;font-family:Georgia,serif;font-weight:700;font-size:20px;line-height:1.4;margin:28px 0}
+.chart{background:#fff;border:1px solid var(--hair);border-radius:4px;padding:20px;margin:24px 0}
+.chart .clabel{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
+.barrow{margin:12px 0}
 .barrow .bl{font-size:13px;color:var(--ink2)}
-.barrow .track{background:#ece7e5;border-radius:6px;height:22px;margin-top:3px}
-.barrow .fill{background:var(--teal);border-radius:6px;height:22px;min-width:3px}
-.barrow .bv{font-size:13px;font-weight:700;margin-top:2px}
+.barrow .track{background:#efeae9;border-radius:2px;height:20px;margin-top:4px}
+.barrow .fill{background:var(--dark);border-radius:2px;height:20px;min-width:3px}
+.barrow:first-of-type .fill{background:var(--acc)}
+.barrow .bv{font-family:ui-monospace,monospace;font-size:13px;font-weight:700;margin-top:3px}
 .nums{margin:18px 0;padding-left:20px}
 .nums li{margin:7px 0}
 .fontes a{display:block;color:var(--ink);font-weight:600;margin:10px 0;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px}
-.voltar{display:inline-block;margin:26px 0 10px;padding:9px 16px;border:1px solid var(--hair);border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
-.voltar:hover{border-color:var(--teal)}
-@media (max-width:480px){.hero h2{font-size:25px}article h2{font-size:26px}.card .k{flex:1 1 100%;max-width:100%;margin-left:0;text-align:left;font-size:14px}}
+.voltar{display:inline-block;margin:26px 0 10px;padding:9px 16px;border:1px solid var(--ink);border-radius:2px;color:var(--ink);text-decoration:none;font-size:13px;font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.voltar:hover{background:var(--dark);color:#fff}
+@media (max-width:480px){.hero h2{font-size:27px}article h2{font-size:29px}.card .k{flex:1 1 100%;max-width:100%;margin-left:0;text-align:left;font-size:14px}.bignums .v{font-size:22px}}
 """
 
 JS = """
@@ -163,7 +171,9 @@ function storyPage(s){
 }
 function capa(){
   const dest = DATA.stories.find(s=>s.destaque) || DATA.stories[0];
-  let h = `<div class="eyebrow">Manchete do dia</div><a class="hero" href="#/historia/${dest.slug}"><h2 class="serif">${esc(dest.manchete)}</h2><p class="dek">${esc(dest.descoberta)}</p><p class="virada">${esc(dest.virada)}</p><span class="cta">Ler a historia</span></a>`;
+  const nums = (dest.chart || []).slice(0, 2);
+  const big = nums.length === 2 ? `<div class="bignums"><div><div class="v">${esc(nums[0].valueLabel)}</div><div class="l">${esc(nums[0].label)}</div></div><div class="vs">×</div><div><div class="v">${esc(nums[1].valueLabel)}</div><div class="l">${esc(nums[1].label)}</div></div></div>` : '';
+  let h = `<div class="eyebrow">Manchete do dia</div><a class="hero" href="#/historia/${dest.slug}"><span class="kick">${esc(dest.editoria)}</span><h2>${esc(dest.manchete)}</h2>${big}<p class="dek">${esc(dest.descoberta)}</p><p class="virada">${esc(dest.virada)}</p><span class="cta">Ler a história</span></a>`;
   for(const desk of DATA.desks){
     const items = DATA.stories.filter(s=>s.editoria===desk && s.slug!==dest.slug);
     if(!items.length) continue;
@@ -193,7 +203,7 @@ page = f"""<!doctype html>
 <style>{CSS}</style>
 </head>
 <body>
-<header class="mast"><div class="wrap"><h1 class="serif">Descoberta Pública</h1><span class="tag">Todo dia o Brasil publica números que quase ninguém lê. A gente lê, cruza e devolve em história.</span><span class="date">Edição de {DATA['gerada']}</span></div></header>
+<header class="mast"><div class="wrap"><div class="brand">DESCOBERTA PÚBLICA<small>DADOS PÚBLICOS, LIDOS</small></div><div class="mast-right"><span>Edição de {DATA['gerada']}</span><br><span>Edição 01</span></div></div></header><div class="tape"><div class="wrap"><b>R$ 90.000.000.000</b> no estimado × <b>R$ 300.000</b> no homologado, mesmo registro &nbsp;·&nbsp; <b>R$ 35,8 bi</b> × <b>R$ 35,8 mi</b> × <b>R$ 35,8 mil</b>, o mesmo circo &nbsp;·&nbsp; <b>R$ 112,13 bi</b> de crédito rural por <b>5.380</b> municípios, pelo imóvel vinculado</div></div>
 <main class="wrap" id="app"></main>
 <footer><div class="wrap">Descoberta Pública é uma iniciativa aberta de leitura de informação pública brasileira. Cada matéria traz o link da fonte pública. Dados, método e acervo: <a href="https://github.com/viniburilux/descoberta-publica">github.com/viniburilux/descoberta-publica</a></div></footer>
 <script>{JS.replace('__DATA__', json.dumps(DATA, ensure_ascii=False))}</script>
